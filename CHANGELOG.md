@@ -1,5 +1,9 @@
 # Changelog
 
+## [6.19.5] - 2026-11-24 · No indicator dot, no staccato
+
+- /v6 build card: the decorative dot before the live run count is gone (the numbers stay). /sites/: the three-fragment lede and the "Got it." chat line are plain sentences. Not touched: `BroadcastBar` (LIVE dot) is not imported anywhere, so it is not on any page.
+
 ## [6.19.4] - 2026-11-24 · Section headings are labels
 
 - Section headings are labels, not one-line slogans (James 2026-11-24). Home: Selected film, Direct design ship, Selected builds, Contact. /sites/: Work, How it works, Contact. H1s untouched.

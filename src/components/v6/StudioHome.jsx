@@ -522,7 +522,6 @@ function BuildFeature({ b }) {
                     <p className="v6-build__summary">{b.summary}</p>
                     {count && (
                         <p className="v6-build__live" aria-live="polite">
-                            <span className="v6-build__live-dot" aria-hidden="true" />
                             <b>{fmtRuns(count.runs)}</b> runs · <b>{fmtBig(count.bodies)}</b> bodies in boxes
                         </p>
                     )}
