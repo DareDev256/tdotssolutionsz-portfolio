@@ -389,8 +389,7 @@ function Reel() {
                 <Reveal className="v6-head">
                     <span className="v6-eyebrow">ROLL 01 · SELECTED FILM · SCRUB TO SEEK</span>
                     <h2 className="v6-h2">
-                        Thirteen years of<br />
-                        <em>Toronto on camera.</em>
+                        Selected <em>film</em>
                     </h2>
                 </Reveal>
 
@@ -432,8 +431,7 @@ function Pipeline() {
                 <Reveal className="v6-head">
                     <span className="v6-eyebrow">ROLL 02 · THE STUDIO · A-CAM</span>
                     <h2 className="v6-h2">
-                        Most people need three vendors.<br />
-                        <em>This is one.</em>
+                        Direct, design, <em>ship</em>
                     </h2>
                 </Reveal>
 
@@ -548,8 +546,7 @@ function Builds() {
                 <Reveal className="v6-head">
                     <span className="v6-eyebrow">ROLL 03 · SELECTED BUILD · SHIPPED</span>
                     <h2 className="v6-h2">
-                        Software that runs<br />
-                        <em>without us.</em>
+                        Selected <em>builds</em>
                     </h2>
                 </Reveal>
 
@@ -622,9 +619,7 @@ function Contact() {
                 <Reveal className="v6-contact__inner">
                     <span className="v6-eyebrow">ROLL 05 · NEXT · CALL SHEET</span>
                     <h2 className="v6-contact__h">
-                        Bring the record.<br />
-                        We&rsquo;ll bring<br />
-                        <em>everything else.</em>
+                        <em>Contact</em>
                     </h2>
                     <p className="v6-contact__sub">
                         Thirty minutes, no deck. Tell us what you&rsquo;re releasing and we&rsquo;ll

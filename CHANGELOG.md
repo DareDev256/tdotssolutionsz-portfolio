@@ -1,5 +1,9 @@
 # Changelog
 
+## [6.19.4] - 2026-11-24 · Section headings are labels
+
+- Section headings are labels, not one-line slogans (James 2026-11-24). Home: Selected film, Direct design ship, Selected builds, Contact. /sites/: Work, How it works, Contact. H1s untouched.
+
 ## [6.19.3] - 2026-11-19 · /sites/ no longer scrolls sideways on phones
 
 - `/sites/` was 438px wide on a 390px phone: every `.reveal` heading waits 64px to the right until it slides in, so an unrevealed heading pushed the page wider. `html,body{overflow-x:clip}` keeps the slide and stops the sideways scroll; `clip` (not `hidden`) leaves the pinned WhatsApp stage sticky.
