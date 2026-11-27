@@ -10,7 +10,9 @@ import { IntroCall } from './IntroCall'
 import ScrambleText from './ScrambleText'
 import FilmStill from './FilmStill'
 import useCountUp from '../hooks/useCountUp'
-import { WEB_PROJECTS } from '../data/webProjects'
+import { WEB_PROJECTS, railRows } from '../data/webProjects'
+
+const [RAIL_TOP_SITES, RAIL_BOTTOM_SITES] = railRows()
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -665,8 +667,8 @@ export default function HubPageCinema() {
           </div>
 
           <div className="cinema-rails" aria-label="Websites">
-            <Rail items={WEB_PROJECTS.slice(0, Math.ceil(WEB_PROJECTS.length / 2))} label="Websites, row one" render={renderSite} />
-            <Rail items={WEB_PROJECTS.slice(Math.ceil(WEB_PROJECTS.length / 2))} label="Websites, row two" render={renderSite} reverse low />
+            <Rail items={RAIL_TOP_SITES} label="Websites, row one" render={renderSite} />
+            <Rail items={RAIL_BOTTOM_SITES} label="Websites, row two" render={renderSite} reverse low />
           </div>
 
           <Link to="/web-design" className="cinema-enter-btn">

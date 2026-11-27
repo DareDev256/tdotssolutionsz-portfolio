@@ -44,7 +44,7 @@ npm run prescan   # pre-commit secret scanner
 ## Routes
 
 Reachable on the deployed site: `/` cinematic hub (the four floors — pod, Web Design with
-all 15 shipped sites plus the Bodies In Boxes game card, every card playing a muted scroll-through of its own site (the game card: a gameplay loop), only while that floor is on screen and the card is in view, Music Videos, Book a Session (two doors and a slide-to-send that emails tdotssolutionsz@gmail.com) — descend one continuous CN Tower plate,
+all 17 shipped sites plus the Bodies In Boxes game card (on phones, two swipe rows: the top row is James's pick in his order, `RAIL_TOP` in `src/data/webProjects.js`; the bottom row is every other site), every card playing a muted scroll-through of its own site (the game card: a gameplay loop), only while that floor is on screen and the card is in view, Music Videos, Book a Session (two doors and a slide-to-send that emails tdotssolutionsz@gmail.com) — descend one continuous CN Tower plate,
 `public/videos/seedance/tower-descent.webp`, on desktop and phones alike; reduced-motion
 keeps the scene videos) · `/sites/` operator-site offer (static HTML; `/sites/blocks.js` carries the tilt tiles
 and the slide-to-confirm CTA) · `/videos` searchable grid (search, artist filters, Top/New) · `/video/:youtubeId` shareable

@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.20.0] - 2026-11-26 · Phone rails: James's pick on top; WhyG35 and LTL join the floor
+
+- **Phone rails (`/`, under 768px):** the top row is James's pick, in his order: SAVV4X, WHYG35, LTL, Shortiie Raw, KMONEY, 100BandPlan, Street Bud, SyrenEffect, Spoiled Kass. The bottom row is every other site in list order, led by the Bodies In Boxes game card. Before, the list was cut in half (first 8 on top, last 8 below). The split is `RAIL_TOP` + `railRows()` in `src/data/webProjects.js`; `railRows()` throws on a name with no site instead of dropping a card.
+- **New cards:** WHYG35 (whyg35.com) and LTL (ltlofficialmusic.com), each with an 8.4 s scroll-through from its live domain (`public/sites/clips/whyg35.*`, `ltl.*`). WhyG35 opens on a swipe feed that does not scroll, so its clip is the page's own motion (`idle`, like SyrenEffect). On desktop they sit in the open inner slots under KMONEY and SyrenEffect at 176x110, 84.4% down; measured at 1280x720, 1366x768, 1440x900, 1536x864 and 1920x1080, they touch no other card and stay above the fold (the 1280x720 overlaps among the top cards were there before).
+- **Tests:** `src/data/webProjects.test.js` (4): top row order by hostname, bottom row is the rest once each, refusal on an unknown name, every card has a clip, poster and desktop slot. Swapping two names or removing the refusal turns it red. Full suite 722/722; video playback suite green.
+
 ## [6.19.5] - 2026-11-24 · No indicator dot, no staccato
 
 - /v6 build card: the decorative dot before the live run count is gone (the numbers stay). /sites/: the three-fragment lede and the "Got it." chat line are plain sentences. Not touched: `BroadcastBar` (LIVE dot) is not imported anywhere, so it is not on any page.

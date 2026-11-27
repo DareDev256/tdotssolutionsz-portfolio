@@ -74,4 +74,29 @@ export const WEB_PROJECTS = [
   { name: '100BandPlan', type: 'Artist Platform',
     url: 'https://100bandplan.com', preview: '/sites/100bandplan-preview.jpg', icon: null, ...scrollThrough('100bandplan'),
     layout: { width: 200, height: 125, top: '43%', left: '25%' } },
+  /* 6.20.0 (2026-11-26): appended, not inserted, so the desktop scatter keeps every
+     earlier card's index. WhyG35 opens on a swipe feed, so its clip is the page's own
+     motion (`idle` in build-site-clips.mjs). Both sit in the open inner slots under KMONEY
+     and SyrenEffect. */
+  { name: 'WHYG35', type: 'Artist Platform',
+    url: 'https://whyg35.com', preview: '/sites/clips/whyg35.jpg', icon: null, ...scrollThrough('whyg35'),
+    layout: { width: 176, height: 110, top: '84.4%', left: '25%' } },
+  { name: 'LTL', type: 'Artist Platform',
+    url: 'https://ltlofficialmusic.com', preview: '/sites/clips/ltl.jpg', icon: null, ...scrollThrough('ltl'),
+    layout: { width: 176, height: 110, top: '84.4%', right: '25%' } },
 ]
+
+/* Phone rails (<=768px). The top row is James's pick, in his order (2026-11-26: "savv4x,
+   whyg35, LTLofficialmusic, shortiie raw, kmoney, 100bandplan, street bud, syrenmuzik,
+   spoiledkass on the top bar and the bottom bar all the other sites"). The bottom row is every
+   other site in list order. Names match `name` above exactly. */
+export const RAIL_TOP = ['SAVV4X', 'WHYG35', 'LTL', 'Shortiie Raw', 'KMONEY', '100BandPlan', 'Street Bud', 'SyrenEffect', 'Spoiled Kass']
+
+/** [top row, bottom row]. Refuses (throws) on a top-row name with no site, rather than drop a card. */
+export function railRows(projects = WEB_PROJECTS, top = RAIL_TOP) {
+  const byName = new Map(projects.map((p) => [p.name, p]))
+  const missing = top.filter((n) => !byName.has(n))
+  if (missing.length) throw new Error(`railRows: no site named ${missing.join(', ')}`)
+  const picked = new Set(top)
+  return [top.map((n) => byName.get(n)), projects.filter((p) => !picked.has(p.name))]
+}

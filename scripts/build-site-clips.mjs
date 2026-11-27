@@ -47,6 +47,8 @@ export const SITES = [
   { slug: 'kmoney', url: 'https://officialkmoney.com' },
   { slug: 'syreneffect', url: 'https://syreneffect.com', idle: true },
   { slug: '100bandplan', url: 'https://100bandplan.com' },
+  { slug: 'whyg35', url: 'https://whyg35.com', idle: true },
+  { slug: 'ltl', url: 'https://ltlofficialmusic.com' },
 ]
 
 const W = 1280, H = 800
