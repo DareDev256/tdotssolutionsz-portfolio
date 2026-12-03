@@ -1,5 +1,9 @@
 # Changelog
 
+## [6.20.2] - 2026-12-03 · New social card past the edge cache
+
+- After the 6.20.1 deploy, `tdotssolutionsz.com/og-image.png` still answered with the old card ("101 Films directed") from Cloudflare's edge (`cf-cache-status: HIT`, the `/*.png` rule allows 24 h) while the deployment itself held the new one; no saved token can purge the zone cache. `og:image`, `twitter:image`, the JSON-LD `image` and `/sites/`' `og:image` now point at `/og-image.png?v=6.20.1`, a new cache key, so the edge and link-preview scrapers fetch the new card. Bump the query when the card changes again.
+
 ## [6.20.1] - 2026-12-03 · 300+ music videos is the career total; 101 is the catalogue
 
 - **Why:** James, 2026-12-03: he has made 300+ music videos. About 150 went up on his own channel and about 50 of those were taken down, so the 101 in `videos.json` is the public catalogue, not the career. The site stated 101 as the studio's total everywhere.
