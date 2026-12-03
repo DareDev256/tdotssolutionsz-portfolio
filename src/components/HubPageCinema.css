@@ -186,6 +186,8 @@
 }
 
 .cinema-stat-dot { margin: 0 8px; }
+/* 6.20.1: a narrow phone wraps the strip between items, never inside one ("101 / PUBLIC"). */
+.cinema-hero-stats > span { white-space: nowrap; }
 
 .cinema-scroll-cue {
   position: absolute;

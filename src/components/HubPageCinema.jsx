@@ -11,6 +11,7 @@ import ScrambleText from './ScrambleText'
 import FilmStill from './FilmStill'
 import useCountUp from '../hooks/useCountUp'
 import { WEB_PROJECTS, railRows } from '../data/webProjects'
+import { CAREER } from '../data/career'
 
 const [RAIL_TOP_SITES, RAIL_BOTTOM_SITES] = railRows()
 
@@ -615,9 +616,11 @@ export default function HubPageCinema() {
             <img src="/brand/tdots-logo.png" alt="TdotsSolutionsz" className="cinema-hero-logo" />
             <p className="cinema-hero-sub">We were rolling before the city had a sound.</p>
             <div className="cinema-hero-stats">
-              <span><b><CountStat value={PORTFOLIO_STATS.totalVideos} trigger={statsIn} /></b> Films</span>
+              {/* 6.20.1: the career total (stated, src/data/career.js) leads; the catalogue count is labelled as
+                  the public ones, and the plays belong to them, never to the career total. */}
+              <span><b><CountStat value={CAREER.musicVideos} suffix="+" trigger={statsIn} /></b> Music videos</span>
               <span className="cinema-stat-dot">&bull;</span>
-              <span><b><CountStat value={PORTFOLIO_STATS.totalArtists} trigger={statsIn} /></b> Artists</span>
+              <span><b><CountStat value={PORTFOLIO_STATS.totalVideos} trigger={statsIn} /></b> Public</span>
               <span className="cinema-stat-dot">&bull;</span>
               <span><b><CountStat value={PORTFOLIO_STATS.totalViews / 1_000_000} decimals={1} suffix="M" trigger={statsIn} /></b> Plays</span>
             </div>
@@ -694,7 +697,7 @@ export default function HubPageCinema() {
           <ScrambleText
             as="p"
             className="cinema-s2-sub"
-            text={`${PORTFOLIO_STATS.totalVideos} FILMS · ${PORTFOLIO_STATS.totalArtists} ARTISTS · ${formatViews(PORTFOLIO_STATS.totalViews)} PLAYS · ONE CITY`}
+            text={`${CAREER.label} MADE · ${PORTFOLIO_STATS.totalVideos} HERE · ${formatViews(PORTFOLIO_STATS.totalViews)} PLAYS · ONE CITY`}
           />
           <h2 className="cinema-s2-title cinema-section-title">
             <span className="cinema-line-1">{splitIntoLetters('Music')}</span>
@@ -729,7 +732,7 @@ export default function HubPageCinema() {
           <h2 className="cinema-s4-title">Book a<br />Session</h2>
           <p className="cinema-s4-sub">Pick the one you came for.</p>
           {/* two doors and a slide — see BookDoors.jsx for why not a button */}
-          <div className="cinema-cta-doors"><BookDoors videoMeta={`${PORTFOLIO_STATS.totalVideos} films · ${PORTFOLIO_STATS.totalArtists} artists · ${formatViews(PORTFOLIO_STATS.totalViews)} plays`} siteMeta={`${WEB_PROJECTS.length} live · see /sites`} /></div>
+          <div className="cinema-cta-doors"><BookDoors videoMeta={`${CAREER.label} made · ${PORTFOLIO_STATS.totalVideos} in the catalogue · ${formatViews(PORTFOLIO_STATS.totalViews)} plays`} siteMeta={`${WEB_PROJECTS.length} live · see /sites`} /></div>
           <IntroCall />
           <footer className="cinema-footer">
             <p>TdotsSolutionsz &bull; Toronto, Ontario &bull; &copy; {new Date().getFullYear()}</p>

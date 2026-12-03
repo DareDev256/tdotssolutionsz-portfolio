@@ -21,6 +21,7 @@ import { isValidYouTubeId } from '../utils/youtube'
 import { TheaterMode } from './ui'
 import useClosingGuard from '../hooks/useClosingGuard'
 import { FinderBar, FinderGrid, filterVideos, topArtists } from './VideoFinder'
+import { CAREER } from '../data/career'
 
 const CATALOG = VIDEOS.map((v) => ({ ...v, url: `https://www.youtube.com/watch?v=${v.youtubeId}`, color: '#1a1a1a' }))
 
@@ -100,7 +101,7 @@ export default function VideosPage() {
                 heading={
                     <header className="vf-head">
                         <h1>Music Videos</h1>
-                        <p>{PORTFOLIO_STATS.totalVideos} films · {PORTFOLIO_STATS.totalArtists} artists · {formatViews(PORTFOLIO_STATS.totalViews)} plays · directed in Toronto</p>
+                        <p>{PORTFOLIO_STATS.totalVideos} films in the catalogue, of {CAREER.label} made · {PORTFOLIO_STATS.totalArtists} artists · {formatViews(PORTFOLIO_STATS.totalViews)} plays on YouTube</p>
                     </header>
                 }
             />

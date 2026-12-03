@@ -20,10 +20,11 @@ const SR_ONLY = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;ov
  *          formatViews: (n:number)=>string}} d
  * @returns {string} one hidden <section>
  */
-export function renderStaticCopy({ videos, stats, projects, doors, inbox, formatViews }) {
+export function renderStaticCopy({ videos, stats, career, projects, doors, inbox, formatViews }) {
   const empty = []
   if (!videos?.length) empty.push('videos')
   if (!stats?.totalVideos || !stats?.totalArtists || !stats?.totalViews) empty.push('stats')
+  if (!career?.label) empty.push('career')
   if (!projects?.length) empty.push('projects')
   if (!doors?.length) empty.push('doors')
   if (!inbox) empty.push('inbox')
@@ -44,7 +45,8 @@ export function renderStaticCopy({ videos, stats, projects, doors, inbox, format
     `<section aria-label="About TdotsSolutionsz" style="${SR_ONLY}">`,
     `<h2>A Toronto studio for music videos and websites</h2>`,
     `<p>TdotsSolutionsz is a Toronto studio${year ? ` that has been shooting music videos since ${esc(year)}` : ''}: `
-      + `${stats.totalVideos} films for ${stats.totalArtists} artists, ${esc(formatViews(stats.totalViews))} plays on YouTube. `
+      + `${esc(career.label)} music videos made in all. The public catalogue holds ${stats.totalVideos} of them, `
+      + `for ${stats.totalArtists} artists, with ${esc(formatViews(stats.totalViews))} plays on YouTube. `
       + `The same studio designs and ships the websites and web apps that go with them.</p>`,
     `<h2>Music videos</h2>`,
     `<p>Most watched: ${top.map((v) => `${esc(v.title)} (${esc(formatViews(v.viewCount || 0))} views)`).join(', ')}.</p>`,
@@ -55,4 +57,30 @@ export function renderStaticCopy({ videos, stats, projects, doors, inbox, format
     `<p>Email <a href="mailto:${esc(inbox)}">${esc(inbox)}</a>.</p>`,
     `</section>`,
   ].join('\n')
+}
+
+/**
+ * fillHeadFigures (6.20.1): the numbers in index.html's <head> (meta description, Open Graph, Twitter, JSON-LD)
+ * were typed by hand and drifted from the catalogue. They are now {{TOKENS}} filled at build time from the same
+ * modules the page renders: the catalogue counts from videoData, the career total from src/data/career.js.
+ * Refuses (throws, failing the build) on an empty figure or a token it does not know.
+ *
+ * @param {string} html
+ * @param {{stats: {totalVideos:number,totalArtists:number,totalViews:number}, career: {label:string}, formatViews: (n:number)=>string}} d
+ * @returns {string}
+ */
+export function fillHeadFigures(html, { stats, career, formatViews }) {
+  const figures = {
+    CAREER_VIDEOS: career?.label,
+    CATALOGUE_FILMS: stats?.totalVideos,
+    CATALOGUE_ARTISTS: stats?.totalArtists,
+    CATALOGUE_VIEWS: stats?.totalViews ? formatViews(stats.totalViews) : '',
+  }
+  const empty = Object.entries(figures).filter(([, v]) => !v).map(([k]) => k)
+  if (empty.length) throw new Error(`head-figures: refusing to render, empty figure(s): ${empty.join(', ')}`)
+  const out = html.replace(/\{\{([A-Z_]+)\}\}/g, (m, key) => {
+    if (!(key in figures)) throw new Error(`head-figures: unknown token ${m} in index.html`)
+    return esc(figures[key])
+  })
+  return out
 }

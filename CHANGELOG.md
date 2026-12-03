@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.20.1] - 2026-12-03 · 300+ music videos is the career total; 101 is the catalogue
+
+- **Why:** James, 2026-12-03: he has made 300+ music videos. About 150 went up on his own channel and about 50 of those were taken down, so the 101 in `videos.json` is the public catalogue, not the career. The site stated 101 as the studio's total everywhere.
+- **Career total, one source:** `src/data/career.js` (`CAREER`: 300, "300+", as of 2026-12-03, source James). Written as "300+ music videos made", never "directed"; a view count never sits on it. The catalogue count stays counted from `videos.json` and is labelled as the catalogue.
+- **`/` hero strip:** "101 Films · 54 Artists · 25.3M Plays" is now "300+ Music videos · 101 Public · 25.3M Plays" (one line at 390 px; each item now `white-space: nowrap`, so a narrower phone wraps between items, never inside one). Music Videos scene line: "300+ MADE · 101 HERE · 25.3M PLAYS · ONE CITY". Book a Session video door: "300+ made · 101 in the catalogue · 25.3M plays".
+- **`/videos` header:** "101 films in the catalogue, of 300+ made · 54 artists · 25.3M plays on YouTube" (was "101 films · 54 artists · 25.3M plays · directed in Toronto").
+- **`/v6` (parked):** hero line says 300+ made, 101 of them in the public catalogue; ledger label "Films directed" is "In the catalogue"; the ledger note says "in this ledger" because the hero now holds a stated figure.
+- **Head (every route):** meta description, Open Graph, Twitter and both JSON-LD descriptions say 300+ made and 101 in the public catalogue. Their numbers are now `{{TOKENS}}` filled at build time by `fillHeadFigures` (`scripts/static-copy.mjs`, wired in `vite.config.js`) from `PORTFOLIO_STATS` and `CAREER`, so they cannot drift from the catalogue again; `numberOfItems` is the real catalogue count. The no-JS copy inside `#root` says "300+ music videos made in all. The public catalogue holds 101 of them".
+- **`public/manifest.json`** description and **`public/og-image.png`** (re-rendered from `scripts/og-card.html` at 1200x630: 300+ Music videos made · 101 In the catalogue · 25.3M Catalogue views · 6 Products shipped).
+- **Left as they are:** the catalogue viewers' own counts of what they show (`/oldvideopage` grid "101 Videos", the 3D stats panel), the `/v6` slate "101 ROLLS" and "All 101 films" button.
+- **Tests:** `src/data/staticCopy.test.js` +5: career total, no token left in the filled head, no old career wording / no views on 300+ / no "directed 300", refusal on an empty figure or unknown token, manifest carries 300+. Putting the old twitter line back turns it red. Full suite 727/727; video playback 23/23. Built with the committed catalogue data (`vite build`, no `fetch-data`), so every count and view figure is the one live before; only the copy, head, manifest and og image changed.
+
 ## [6.20.0] - 2026-11-26 · Phone rails: James's pick on top; WhyG35 and LTL join the floor
 
 - **Phone rails (`/`, under 768px):** the top row is James's pick, in his order: SAVV4X, WHYG35, LTL, Shortiie Raw, KMONEY, 100BandPlan, Street Bud, SyrenEffect, Spoiled Kass. The bottom row is every other site in list order, led by the Bodies In Boxes game card. Before, the list was cut in half (first 8 on top, last 8 below). The split is `RAIL_TOP` + `railRows()` in `src/data/webProjects.js`; `railRows()` throws on a name with no site instead of dropping a card.

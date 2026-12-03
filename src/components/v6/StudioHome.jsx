@@ -33,6 +33,7 @@ import {
 import { VillageProvider, useVillage, Slate, Frame, Scope } from './VideoVillage'
 import './StudioHome.css'
 import './VideoVillage.css'
+import { CAREER } from '../../data/career'
 
 /** YouTube serves several thumbnail sizes; the 320px one is enough for the hero wall. */
 const smallThumb = (url) => (url || '').replace('maxresdefault', 'mqdefault')
@@ -155,7 +156,7 @@ function WorkWall() {
 /** The four headline numbers, recomputed from the real dataset at build time. */
 function Ledger() {
     const items = [
-        { value: String(STATS.films), label: 'Films directed' },
+        { value: String(STATS.films), label: 'In the catalogue' },
         { value: String(STATS.artists), label: 'Artists' },
         { value: `${(STATS.views / 1_000_000).toFixed(1)}M`, label: 'Views earned' },
         { value: String(BUILDS.length), label: 'Products shipped' }
@@ -173,7 +174,7 @@ function Ledger() {
                 </div>
                 <Reveal className="v6-ledger__note" delay={280}>
                     <p>
-                        Every figure on this page is counted from the work itself — {STATS.films} released
+                        Every figure in this ledger is counted from the work itself — {STATS.films} released
                         films between {STATS.firstYear} and {STATS.lastYear}, and the public view counts
                         attached to them. Nothing here is an estimate.
                     </p>
@@ -732,8 +733,8 @@ function StudioHomeInner() {
                     </h1>
                     <p className="v6-hero__sub">
                         A studio that shoots the video, designs the identity, and ships the
-                        product — {STATS.films} films for {STATS.artists} artists, and six
-                        applications live in production.
+                        product — {CAREER.label} music videos made, {STATS.films} of them in the public
+                        catalogue for {STATS.artists} artists, and six applications live in production.
                     </p>
                     <Threshold />
                 </div>

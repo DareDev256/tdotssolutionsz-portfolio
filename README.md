@@ -1,6 +1,6 @@
 # TdotsSolutionsz: Toronto music video production studio site
 
-The source of [tdotssolutionsz.com](https://tdotssolutionsz.com), the site of a Toronto music video production studio, for artists looking for a music video director in Toronto: a cinematic catalogue of 101 music videos for 54 artists, plus web design and booking, built with React and Three.js.
+The source of [tdotssolutionsz.com](https://tdotssolutionsz.com), the site of a Toronto music video production studio, for artists looking for a music video director in Toronto: 300+ music videos made, a cinematic catalogue of the 101 that are public, for 54 artists, plus web design and booking, built with React and Three.js.
 
 ![The /videos catalogue on tdotssolutionsz.com: search, artist filters, Top and New sorting, and the most-watched videos](docs/screenshots/2026-11-15_videos-catalogue-1280.png)
 
@@ -28,6 +28,12 @@ jq '[.videos[].viewCount|tonumber]|add' src/data/videos.json  # total views
 
 At the current commit that is 101 videos, 54 artists, uploads from 2012 to 2025.
 View counts are refreshed from the YouTube Data API at build time, so the total moves.
+
+One figure is not counted from it: the career total, **300+ music videos made** (James, 2026-12-03; about
+150 went up on his own channel and about 50 of those were taken down). It lives in `src/data/career.js`, and
+the site always shows it as the career total next to the catalogue count, never with a view count on it.
+The numbers in `index.html`'s `<head>` (meta, Open Graph, JSON-LD) are `{{TOKENS}}` filled at build time
+from these two modules (`fillHeadFigures` in `scripts/static-copy.mjs`); the build fails on an unknown token.
 
 ## Run it
 
